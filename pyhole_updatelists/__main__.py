@@ -22,21 +22,26 @@ def main() -> int:
     if settings.app_config.get("PIHOLE_API_KEY", None) is None:
         _LOGGER.error("Missing Pi-Hole API key, exiting.")
         return 1
-    if settings.app_config.get("PIHOLE_URL", None) is None:
+    pihole_urls = (settings.app_config.get("PIHOLE_URL") or "").split()
+    if not pihole_urls:
         _LOGGER.error("Missing Pi-Hole URL, exiting.")
         return 1
-    _LOGGER.debug(
-        "Updating lists on Pi-Hole server %s with key %s",
-        settings.app_config["PIHOLE_URL"],
-        settings.app_config["PIHOLE_API_KEY"],
-    )
-    # attempt to connect to PiHole API and get an auth token
-    get_auth_token()
-    for element in PIHOLE_ACTIONS.keys():  # pylint: disable=C0201
-        update_lists(element_type=element)
-    if settings.app_config["UPDATE_GRAVITY"]:
-        update_gravity()
-    deauth()
+
+    for pihole_url in pihole_urls:
+        settings.app_config["PIHOLE_URL"] = pihole_url.rstrip("/")
+        _LOGGER.info("Updating lists on Pi-Hole server %s", pihole_url)
+        # attempt to connect to PiHole API and get an auth token
+        get_auth_token()
+        try:
+            for element in PIHOLE_ACTIONS:
+                update_lists(element_type=element)
+            if settings.app_config["UPDATE_GRAVITY"]:
+                update_gravity()
+        finally:
+            try:
+                deauth()
+            finally:
+                settings.app_config.pop("AUTH_TOKEN", None)
     return 0
 
 
