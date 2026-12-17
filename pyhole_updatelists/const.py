@@ -10,6 +10,6 @@ ENV_VALUES = {
     "LOG_LEVEL": "WARNING",
     "PIHOLE_API_KEY": None,
     "PIHOLE_URL": None,
-    "UPDATE_GRAVITY": True,
+    "UPDATE_GRAVITY": False,
     "VERIFY_SSL": True,
 }
