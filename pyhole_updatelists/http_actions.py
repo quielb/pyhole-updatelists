@@ -21,6 +21,7 @@ def send_it(http_request: dict) -> str:
         url=http_request["url"],
         method=http_request["method"],
         headers=http_request.get("headers", None),
+        params=http_request.get("params"),
         json=http_request.get("body", None),
         timeout=http_request.get("timeout", None),
         verify=http_request.get("verify", True),
