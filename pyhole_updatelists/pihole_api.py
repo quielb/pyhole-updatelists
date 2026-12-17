@@ -64,6 +64,8 @@ def add_managed_element(new_elements: list, pihole_action: str) -> None:
         "return_code": API_CALLS[api_type]["return_code"],
         "verify": settings.app_config.get("VERIFY_SSL", True),
     }
+    if api_type == "add_lists":
+        http_request["params"] = {"type": pihole_action}
     response = send_it(http_request=http_request)
     response = json.loads(response)
     if len(response["processed"]["errors"]) > 0:
@@ -164,4 +166,6 @@ def update_managed_element(modified_element: str, modify_attributes: dict) -> No
         "return_code": API_CALLS[api_type]["return_code"],
         "verify": settings.app_config.get("VERIFY_SSL", True),
     }
+    if api_type == "modify_lists":
+        request["params"] = {"type": modify_attributes["type"]}
     send_it(http_request=request)
