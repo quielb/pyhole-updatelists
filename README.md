@@ -14,7 +14,15 @@ Refer to jacklul/pihole-updatelists for an overview
 
 ## ENVIRONEMNT VARIABLES
 
-URL environment variables support multiple URLs separated by a space
+URL environment variables support multiple URLs separated by spaces. Set
+`PIHOLE_URL` to one quoted value in your shell or `.env` file:
+
+```sh
+PIHOLE_URL="https://pihole1.example.com https://pihole2.example.com"
+```
+
+The updater processes servers in order using the same API password and list
+settings for each server. If an update fails, the run stops at that server.
 
 > [!NOTE]
 > String values should be put between `" "`, otherwise weird things might happen.
@@ -29,7 +37,7 @@ URL environment variables support multiple URLs separated by a space
 | LISTS_BLOCK_URL| https://v.firebog.net/hosts/lists.php?type=tick | Remote list contatining list of block lists to import |
 | LOG_LEVEL | WARNING | Standard Log Levels are available to set output to STDOUT |
 | PIHOLE_API_KEY | "" | Either admin password or app password must be provided |
-| PIHOLE_URL | "" | |
+| PIHOLE_URL | "" | Space-separated Pi-hole server base URLs |
 | UPDATE_GRAVITY | True | Force Gravity to update after updating managed elements |
 | VERIFY_SSL | True | Only effects verification of the Pi-Hole cert |
 
@@ -41,10 +49,18 @@ URL environment variables support multiple URLs separated by a space
 
 ## Installing
 
-- For now pull the repo.
-- Setup a venv.
-- Install requirements.
-- Setup necessary environment variables.
-- Run it with Python -m
+From the repository root, create a virtual environment and install the dependencies.
+
+```sh
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+Set the environment variables above in your shell or in a `.env` file, then
+run the updater with the same interpreter.
+
+```sh
+venv/bin/python -m pyhole_updatelists
+```
 
 There are plans to add other methods of running.
